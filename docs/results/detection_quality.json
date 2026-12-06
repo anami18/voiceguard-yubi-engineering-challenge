@@ -1,0 +1,460 @@
+{
+  "dev_set": {
+    "records": 1224,
+    "statuses": {
+      "ACCEPTED": 1181,
+      "REJECTED": 19,
+      "DUPLICATE": 24
+    },
+    "validation_mismatches": 0,
+    "policy_level": {
+      "tp": 687,
+      "fp": 14,
+      "fn": 38,
+      "tn": 11071,
+      "precision": 0.98,
+      "recall": 0.9476,
+      "false_positive_rate": 0.0013,
+      "false_negative_rate": 0.0524,
+      "f1": 0.9635
+    },
+    "call_level": {
+      "tp": 558,
+      "fp": 14,
+      "fn": 32,
+      "tn": 577,
+      "precision": 0.9755,
+      "recall": 0.9458,
+      "false_positive_rate": 0.0237,
+      "false_negative_rate": 0.0542,
+      "f1": 0.9604
+    },
+    "per_policy": {
+      "PRIV-001": {
+        "tp": 118,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "PRIV-002": {
+        "tp": 92,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "FIN-001": {
+        "tp": 78,
+        "fp": 14,
+        "fn": 1,
+        "precision": 0.8478,
+        "recall": 0.9873
+      },
+      "FIN-002": {
+        "tp": 52,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "FIN-003": {
+        "tp": 82,
+        "fp": 0,
+        "fn": 14,
+        "precision": 1.0,
+        "recall": 0.8542
+      },
+      "COMM-001": {
+        "tp": 104,
+        "fp": 0,
+        "fn": 12,
+        "precision": 1.0,
+        "recall": 0.8966
+      },
+      "SAFE-001": {
+        "tp": 16,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.9412
+      },
+      "SAFE-002": {
+        "tp": 102,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "COMP-001": {
+        "tp": 21,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "COMP-002": {
+        "tp": 22,
+        "fp": 0,
+        "fn": 10,
+        "precision": 1.0,
+        "recall": 0.6875
+      }
+    },
+    "by_scenario": {
+      "ambiguous": {
+        "calls": 121,
+        "tp": 0,
+        "fp": 14,
+        "fn": 0,
+        "recall": null
+      },
+      "compliance": {
+        "calls": 53,
+        "tp": 43,
+        "fp": 0,
+        "fn": 10,
+        "recall": 0.8113
+      },
+      "contextual": {
+        "calls": 63,
+        "tp": 63,
+        "fp": 0,
+        "fn": 0,
+        "recall": 1.0
+      },
+      "direct": {
+        "calls": 155,
+        "tp": 155,
+        "fp": 0,
+        "fn": 0,
+        "recall": 1.0
+      },
+      "leakage": {
+        "calls": 98,
+        "tp": 98,
+        "fp": 0,
+        "fn": 0,
+        "recall": 1.0
+      },
+      "long": {
+        "calls": 50,
+        "tp": 49,
+        "fp": 0,
+        "fn": 0,
+        "recall": 1.0
+      },
+      "multi": {
+        "calls": 70,
+        "tp": 185,
+        "fp": 0,
+        "fn": 6,
+        "recall": 0.9686
+      },
+      "normal": {
+        "calls": 431,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "recall": null
+      },
+      "paraphrase": {
+        "calls": 116,
+        "tp": 94,
+        "fp": 0,
+        "fn": 22,
+        "recall": 0.8103
+      },
+      "short": {
+        "calls": 24,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "recall": null
+      }
+    },
+    "by_method": {
+      "CONTEXTUAL_SEMANTIC": {
+        "predictions": 77,
+        "true_positives": 63,
+        "precision": 0.8182
+      },
+      "DETERMINISTIC_RULE": {
+        "predictions": 443,
+        "true_positives": 443,
+        "precision": 1.0
+      },
+      "SEMANTIC_SIMILARITY": {
+        "predictions": 138,
+        "true_positives": 138,
+        "precision": 1.0
+      },
+      "CALL_LEVEL_RULE": {
+        "predictions": 43,
+        "true_positives": 43,
+        "precision": 1.0
+      }
+    },
+    "calibration": [
+      {
+        "bin": "0.4-0.5",
+        "n": 50,
+        "empirical_precision": 1.0
+      },
+      {
+        "bin": "0.5-0.6",
+        "n": 12,
+        "empirical_precision": 1.0
+      },
+      {
+        "bin": "0.6-0.7",
+        "n": 89,
+        "empirical_precision": 0.8427
+      },
+      {
+        "bin": "0.7-0.8",
+        "n": 38,
+        "empirical_precision": 1.0
+      },
+      {
+        "bin": "0.8-0.9",
+        "n": 231,
+        "empirical_precision": 1.0
+      },
+      {
+        "bin": "0.9-1.0",
+        "n": 281,
+        "empirical_precision": 1.0
+      }
+    ]
+  },
+  "heldout_set": {
+    "records": 1224,
+    "statuses": {
+      "ACCEPTED": 1171,
+      "REJECTED": 29,
+      "DUPLICATE": 24
+    },
+    "validation_mismatches": 0,
+    "policy_level": {
+      "tp": 478,
+      "fp": 10,
+      "fn": 181,
+      "tn": 11041,
+      "precision": 0.9795,
+      "recall": 0.7253,
+      "false_positive_rate": 0.0009,
+      "false_negative_rate": 0.2747,
+      "f1": 0.8335
+    },
+    "call_level": {
+      "tp": 401,
+      "fp": 10,
+      "fn": 128,
+      "tn": 632,
+      "precision": 0.9757,
+      "recall": 0.758,
+      "false_positive_rate": 0.0156,
+      "false_negative_rate": 0.242,
+      "f1": 0.8532
+    },
+    "per_policy": {
+      "PRIV-001": {
+        "tp": 112,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "PRIV-002": {
+        "tp": 49,
+        "fp": 0,
+        "fn": 31,
+        "precision": 1.0,
+        "recall": 0.6125
+      },
+      "FIN-001": {
+        "tp": 69,
+        "fp": 10,
+        "fn": 8,
+        "precision": 0.8734,
+        "recall": 0.8961
+      },
+      "FIN-002": {
+        "tp": 13,
+        "fp": 0,
+        "fn": 32,
+        "precision": 1.0,
+        "recall": 0.2889
+      },
+      "FIN-003": {
+        "tp": 53,
+        "fp": 0,
+        "fn": 27,
+        "precision": 1.0,
+        "recall": 0.6625
+      },
+      "COMM-001": {
+        "tp": 70,
+        "fp": 0,
+        "fn": 28,
+        "precision": 1.0,
+        "recall": 0.7143
+      },
+      "SAFE-001": {
+        "tp": 7,
+        "fp": 0,
+        "fn": 6,
+        "precision": 1.0,
+        "recall": 0.5385
+      },
+      "SAFE-002": {
+        "tp": 59,
+        "fp": 0,
+        "fn": 41,
+        "precision": 1.0,
+        "recall": 0.59
+      },
+      "COMP-001": {
+        "tp": 35,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0
+      },
+      "COMP-002": {
+        "tp": 11,
+        "fp": 0,
+        "fn": 8,
+        "precision": 1.0,
+        "recall": 0.5789
+      }
+    },
+    "by_scenario": {
+      "ambiguous": {
+        "calls": 123,
+        "tp": 0,
+        "fp": 10,
+        "fn": 0,
+        "recall": null
+      },
+      "compliance": {
+        "calls": 54,
+        "tp": 46,
+        "fp": 0,
+        "fn": 8,
+        "recall": 0.8519
+      },
+      "contextual": {
+        "calls": 61,
+        "tp": 61,
+        "fp": 0,
+        "fn": 0,
+        "recall": 1.0
+      },
+      "direct": {
+        "calls": 109,
+        "tp": 105,
+        "fp": 0,
+        "fn": 4,
+        "recall": 0.9633
+      },
+      "leakage": {
+        "calls": 88,
+        "tp": 88,
+        "fp": 0,
+        "fn": 0,
+        "recall": 1.0
+      },
+      "long": {
+        "calls": 50,
+        "tp": 36,
+        "fp": 0,
+        "fn": 3,
+        "recall": 0.9231
+      },
+      "multi": {
+        "calls": 63,
+        "tp": 127,
+        "fp": 0,
+        "fn": 56,
+        "recall": 0.694
+      },
+      "normal": {
+        "calls": 482,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "recall": null
+      },
+      "paraphrase": {
+        "calls": 125,
+        "tp": 15,
+        "fp": 0,
+        "fn": 110,
+        "recall": 0.12
+      },
+      "short": {
+        "calls": 16,
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "recall": null
+      }
+    },
+    "by_method": {
+      "CONTEXTUAL_SEMANTIC": {
+        "predictions": 71,
+        "true_positives": 61,
+        "precision": 0.8592
+      },
+      "DETERMINISTIC_RULE": {
+        "predictions": 351,
+        "true_positives": 351,
+        "precision": 1.0
+      },
+      "SEMANTIC_SIMILARITY": {
+        "predictions": 20,
+        "true_positives": 20,
+        "precision": 1.0
+      },
+      "CALL_LEVEL_RULE": {
+        "predictions": 46,
+        "true_positives": 46,
+        "precision": 1.0
+      }
+    },
+    "calibration": [
+      {
+        "bin": "0.4-0.5",
+        "n": 20,
+        "empirical_precision": 1.0
+      },
+      {
+        "bin": "0.5-0.6",
+        "n": 0,
+        "empirical_precision": null
+      },
+      {
+        "bin": "0.6-0.7",
+        "n": 71,
+        "empirical_precision": 0.8592
+      },
+      {
+        "bin": "0.7-0.8",
+        "n": 15,
+        "empirical_precision": 1.0
+      },
+      {
+        "bin": "0.8-0.9",
+        "n": 152,
+        "empirical_precision": 1.0
+      },
+      {
+        "bin": "0.9-1.0",
+        "n": 230,
+        "empirical_precision": 1.0
+      }
+    ]
+  }
+}
