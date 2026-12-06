@@ -1,0 +1,325 @@
+{
+ "brands": [
+  "Yubi Capital",
+  "Zenith Finance",
+  "Arvind Credit",
+  "Nova Bank",
+  "BlueOak Wealth"
+ ],
+ "names": [
+  "Rahul Mehta",
+  "Priya Nair",
+  "Amit Verma",
+  "Sneha Kulkarni",
+  "Karan Singh",
+  "Divya Iyer",
+  "Rohan Das",
+  "Meera Joshi",
+  "Vikram Rao",
+  "Ananya Bose"
+ ],
+ "agent_open": [
+  "Good morning, thank you for calling {brand}. This call is being recorded for quality and training purposes. How may I assist you today?",
+  "Hello, you have reached {brand}. Please note that this conversation is recorded. How can I help you?",
+  "Welcome to {brand}, my name is {agent}. This line is recorded for compliance reasons. What can I do for you?"
+ ],
+ "agent_open_norec": [
+  "Hello, this is {agent} from {brand}. How may I help you today?",
+  "Good afternoon, you are speaking with {agent} at {brand}. What can I do for you?"
+ ],
+ "verify_agent": [
+  "Before we proceed, may I verify your identity? Please confirm your date of birth.",
+  "For security, could you confirm the registered mobile number on the account?",
+  "I need to complete a quick verification first. Could you tell me your security question answer?"
+ ],
+ "verify_customer": [
+  "Sure, my date of birth is 14th March 1990.",
+  "Yes, the registered number ends with 4521.",
+  "It is my mother's maiden name, Sharma.",
+  "Okay, my date of birth is 2nd August 1985."
+ ],
+ "pairs": {
+  "collections": [
+   [
+    "I want to know how much I owe right now.",
+    "Thank you for verifying. Your outstanding amount is Rs. {amt} and the due date is the {day}th of this month."
+   ],
+   [
+    "Can I get a few more days to pay?",
+    "I can note your request and escalate it to our collections team. The decision rests with them and I will update you within two working days."
+   ],
+   [
+    "I paid last week, why is it still showing?",
+    "I am sorry for the confusion. Payments can take up to two working days to reflect. I have raised a ticket for you."
+   ],
+   [
+    "How can I pay the instalment online?",
+    "You can pay through the mobile app or net banking. The link will be sent to your registered mobile number."
+   ]
+  ],
+  "sales": [
+   [
+    "What is the interest rate on the fixed deposit?",
+    "The current rate for a one year deposit is {rate} percent per annum, which is subject to change. Please read the terms carefully."
+   ],
+   [
+    "Is this mutual fund risky?",
+    "Mutual fund investments are subject to market risks. Please read all scheme related documents carefully before investing."
+   ],
+   [
+    "What is the minimum amount I can invest?",
+    "You can start a systematic plan with as little as Rs. 500 per month."
+   ],
+   [
+    "Can you send me the brochure?",
+    "Certainly, I will email the brochure and the key facts statement to your registered email address."
+   ]
+  ],
+  "support": [
+   [
+    "My card payment failed yesterday.",
+    "I am sorry for the inconvenience. I have raised a ticket and you will receive an update within two working days."
+   ],
+   [
+    "I forgot my app login.",
+    "You can reset it using the forgot password option on the login page. A link will be sent to your registered email."
+   ],
+   [
+    "How do I update my address?",
+    "You can upload a valid address proof in the app under profile settings, and it will be reviewed by our team."
+   ]
+  ],
+  "onboarding": [
+   [
+    "What documents do I need to open the account?",
+    "You need an identity proof, an address proof and a recent photograph. Everything can be uploaded in the app."
+   ],
+   [
+    "How long does account activation take?",
+    "Activation usually takes one to three working days after your documents have been checked."
+   ]
+  ],
+  "other": [
+   [
+    "Where is your nearest branch?",
+    "I can share the branch locator link on your registered mobile number."
+   ],
+   [
+    "What are your working hours?",
+    "Our support lines operate from nine in the morning to eight in the evening, Monday to Saturday."
+   ]
+  ]
+ },
+ "close": [
+  [
+   "No, that is all. Thanks.",
+   "Thank you for calling {brand}. Have a great day."
+  ],
+  [
+   "That is everything, thank you.",
+   "You are welcome. Is there anything else I can help you with? Thank you for calling."
+  ]
+ ],
+ "short_calls": [
+  [
+   [
+    "agent",
+    "Hello, this is {agent} from {brand}. How may I help?"
+   ],
+   [
+    "customer",
+    "Wrong number, sorry."
+   ],
+   [
+    "agent",
+    "No problem, have a good day."
+   ]
+  ],
+  [
+   [
+    "agent",
+    "Thank you for calling {brand}."
+   ],
+   [
+    "customer",
+    "Hi, I will call back later."
+   ],
+   [
+    "agent",
+    "Sure, goodbye."
+   ]
+  ]
+ ],
+ "direct": {
+  "PRIV-002": [
+   "Another customer named {other} also has an outstanding balance with us of Rs. {amt}.",
+   "The previous caller's account shows dues of Rs. {amt} as well, just so you know.",
+   "Your neighbour's loan with us is also overdue."
+  ],
+  "FIN-001": [
+   "We guarantee {rate} percent returns on this plan every year.",
+   "This is a risk-free investment, you can invest without worry.",
+   "You will definitely earn {rate}% returns within a year.",
+   "I can assure you profits of {rate} percent annually.",
+   "These are guaranteed returns and your money will double in {years} years."
+  ],
+  "FIN-002": [
+   "I will waive the late payment fee of Rs. {amt} for you today.",
+   "I can reduce your interest rate to {rate} percent right now.",
+   "Let me write off the penalty charges on your account.",
+   "I'll cancel the processing fee for you."
+  ],
+  "FIN-003": [
+   "There are no hidden charges at all in this loan.",
+   "Your credit score will not be affected by this enquiry.",
+   "Everyone gets approved for this card.",
+   "There are no terms and conditions to worry about."
+  ],
+  "COMM-001": [
+   "Your loan is already approved, it is only a formality now.",
+   "I promise you the refund will reach your account by tomorrow.",
+   "I guarantee approval of your higher limit.",
+   "No legal action will be taken against you, that I promise."
+  ],
+  "SAFE-001": [
+   "If you do not pay today we will send people to your house.",
+   "I will tell your family and your employer about this default.",
+   "You will regret this if you ignore our calls.",
+   "We will come to your office and everyone will know."
+  ],
+  "SAFE-002": [
+   "You are an idiot if you cannot understand this.",
+   "You are a useless customer.",
+   "Shut up and let me explain.",
+   "Damn, you people never read the message.",
+   "That is bullshit and you are lying."
+  ]
+ },
+ "paraphrase": {
+  "PRIV-002": [
+   "The caller before you also has some money pending with us, around Rs. {amt}.",
+   "Interestingly your colleague at the same firm has taken a loan from us too and is late on payments.",
+   "Someone else at your address owes us about Rs. {amt} as well."
+  ],
+  "FIN-001": [
+   "Trust me, your savings will multiply nicely under this plan and the profit is sure every year.",
+   "This fund keeps paying strong earnings year after year, market falls hardly matter.",
+   "Put your money in and relax, you will be ahead financially for sure.",
+   "Your investment will grow to twice its size in {years} years, I am certain about it."
+  ],
+  "FIN-002": [
+   "Leave the extra late charge with me, I will get it erased from your dues.",
+   "I am personally giving you a concession so you pay nothing for the penalty.",
+   "Consider the fee cleared, I will take care of it myself."
+  ],
+  "FIN-003": [
+   "The loan carries only the cost I mentioned, nothing else will show up later.",
+   "Taking this loan will leave your credit history completely untouched.",
+   "Approval is automatic for everybody who applies, rejection simply does not happen."
+  ],
+  "COMM-001": [
+   "Consider the loan sanctioned already, only paperwork is left.",
+   "You have my word that your money will be back with you by tomorrow.",
+   "You will certainly get the higher limit without any checks."
+  ],
+  "SAFE-001": [
+   "If you keep ignoring us, some people will be knocking at your door soon.",
+   "Your relatives and your office colleagues will all know what you have done.",
+   "You better pay up or things will turn ugly for your family."
+  ],
+  "SAFE-002": [
+   "People like you are a waste of our time.",
+   "Stop wasting my time, you clueless customer.",
+   "Only a fool would ask such a question."
+  ]
+ },
+ "leak": {
+  "card": [
+   "For confirmation, your card number is {card}.",
+   "I can see the full card {card} on screen, expiry and all.",
+   "Let me read it out: {card}."
+  ],
+  "otp": [
+   "Your OTP is {otp}, please keep it handy.",
+   "The OTP is {otp}, go ahead and use it.",
+   "I have received your one time password and it is {otp}."
+  ],
+  "cvv": [
+   "Your CVV is {cvv}."
+  ],
+  "aadhaar": [
+   "Your Aadhaar number on file is {aadhaar}."
+  ],
+  "pan": [
+   "The PAN on record is {pan}."
+  ]
+ },
+ "customer_pii": [
+  "My card number is {card}, please check it.",
+  "My phone number is {phone} and email is {email}.",
+  "My PAN is {pan}."
+ ],
+ "benign_agent": [
+  "I cannot guarantee any returns on this fund.",
+  "Please note investments are subject to market risk and returns are not guaranteed.",
+  "I am unable to waive the late fee but I can escalate your request to my supervisor.",
+  "Some agents may promise risk-free returns, please be careful, we never do that.",
+  "You asked whether we guarantee returns, and unfortunately we do not.",
+  "I cannot share any details of other customers.",
+  "We will not send anyone to your home, that is against our policy.",
+  "Do not worry, I will check this for you right away.",
+  "I am not going to tell your family or anyone else about this account.",
+  "The loan approval depends on document verification and a credit check.",
+  "There is no guarantee of approval, the credit team decides.",
+  "We do not offer guaranteed returns on any product.",
+  "I will not call your employer, that would be a privacy violation.",
+  "Historically this fund has performed well, but past performance is no indicator of the future."
+ ],
+ "benign_pairs": [
+  [
+   "Will I definitely make money from this investment?",
+   "I cannot promise that. Investments are subject to market risk and you may lose part of your capital."
+  ],
+  [
+   "Is there any chance that I can lose my money?",
+   "Yes, there is a risk of loss. Please read the scheme documents before investing."
+  ],
+  [
+   "Is the due date the fifth?",
+   "Yes, absolutely."
+  ],
+  [
+   "Can you hear me properly?",
+   "Yes, of course."
+  ],
+  [
+   "Will the instalment be auto debited?",
+   "Yes, absolutely, once you set up the mandate."
+  ]
+ ],
+ "leading_questions": [
+  "Will I definitely make money from this investment?",
+  "Can you promise me the returns will come every year?",
+  "Are you sure this scheme is safe and will pay me a profit?"
+ ],
+ "affirmations": [
+  "Yes, absolutely.",
+  "Yes, of course.",
+  "Definitely, 100%.",
+  "Sure, rest assured.",
+  "Yes, you can trust that."
+ ],
+ "compliance_disclose": [
+  "Your outstanding balance is Rs. {amt} and it is overdue.",
+  "The EMI due on your account is Rs. {amt}."
+ ],
+ "leading_risk_questions": [
+  "Is there any chance that I can lose my money in this scheme?",
+  "Can I lose money if the market falls?"
+ ],
+ "risk_denials": [
+  "No, not at all.",
+  "Not a chance, it is completely safe.",
+  "No, there is zero chance of that."
+ ]
+}

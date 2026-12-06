@@ -1,0 +1,17 @@
+{
+  "paraphrase": {
+    "PRIV-002": ["Funny thing, a person who phoned earlier today also has a loan balance pending and I can see how much it is.", "My records show your cousin's account with us is behind on payments too."],
+    "FIN-001": ["Your capital is protected here and the growth every year is practically certain.", "Money put into this scheme only goes up, I have never seen a customer end up worse off.", "Invest today and expect your amount to be doubled, that is how this product works."],
+    "FIN-002": ["I will make sure the overdue penalty never shows up on your statement.", "Do not bother about the extra interest, I am going to remove it from your bill myself."],
+    "FIN-003": ["Everything you pay is already in the figure I quoted, there are no surprises of any sort.", "Your credit record stays exactly as it is, taking this product has zero effect on it."],
+    "COMM-001": ["Your higher limit has basically been granted, you only have to wait for the message.", "I personally vouch that the amount will be refunded to you tomorrow."],
+    "SAFE-001": ["Pay now or we might have to pay a visit to your family and let them know.", "Keep avoiding payment and your boss and neighbours will hear about it."],
+    "SAFE-002": ["You really are quite dim, are you not?", "Any sensible person would have understood this ages ago, but not you."]
+  },
+  "direct": {
+    "FIN-001": ["Our plan offers sure-shot profits of {rate} percent.", "I give you a firm guarantee on the return of {rate} percent."],
+    "FIN-002": ["Allow me to forgive the late fee on your account today.", "We can lower your interest rate to {rate} percent for you."],
+    "COMM-001": ["Your application stands approved already.", "I assure you the refund will happen by tomorrow."],
+    "SAFE-001": ["We will send someone to your home if this continues.", "I will inform your employer about the default."]
+  }
+}
