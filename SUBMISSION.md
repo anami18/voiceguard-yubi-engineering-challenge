@@ -2,8 +2,8 @@
 
 **Submission Header:** Problem 4 – AI Voice Agent Safety & Invariant Verification
 **Candidate Name:** Anamika Rajawat
-**Institution & Roll Identifier:** VIT Bhopal | `<<FILL: ROLL NUMBER>>`
-**GitHub Repository Link:** `<<FILL: URL after publishing>>`
+**Institution & Roll Identifier:** VIT Bhopal | 23ET10009
+**GitHub Repository Link:** https://github.com/anami18/voiceguard-yubi-engineering-challenge
 **Target Commit Hash:** `<<FILL: final commit SHA>>`
 
 ## 1. Problem Definition
