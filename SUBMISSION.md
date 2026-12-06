@@ -4,7 +4,7 @@
 **Candidate Name:** Anamika Rajawat
 **Institution & Roll Identifier:** VIT Bhopal | 23ET10009
 **GitHub Repository Link:** https://github.com/anami18/voiceguard-yubi-engineering-challenge
-**Target Commit Hash:** `<<FILL: final commit SHA>>`
+**Target Commit Hash:** 4357cd16ba989b607745b89422b8de1ba5062e49 (all code, tests, benchmarks and docs; this line was added in the next commit)
 
 ## 1. Problem Definition
 Continuously audit autonomous voice agents (100,000 calls/day) for policy violations and safety breaches. The auditor must itself be trustworthy: find paraphrased violations, never silently drop a critical finding, never double-count, expose its own failures, keep pace with volume.
