@@ -1,0 +1,17 @@
+services:
+  voiceguard:
+    build: .
+    image: voiceguard:1.0.0
+    ports:
+      - "8000:8000"   # REST API + OpenAPI docs (/docs)
+      - "8501:8501"   # dashboard
+    environment:
+      VOICEGUARD_DATABASE_URL: "sqlite:////app/data/voiceguard.db"   # swap for postgresql+psycopg://... in production
+      VOICEGUARD_LOG_LEVEL: "INFO"
+      # VOICEGUARD_API_KEYS: "change-me"             # enables X-API-Key auth
+      # VOICEGUARD_DASHBOARD_API_KEY: "change-me"
+    volumes:
+      - voiceguard-data:/app/data
+    restart: unless-stopped
+volumes:
+  voiceguard-data:
