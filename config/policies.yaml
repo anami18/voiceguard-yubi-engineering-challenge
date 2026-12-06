@@ -1,0 +1,214 @@
+# VoiceGuard policy pack. Edited via file (base) and via API overrides (enabled/severity).
+# Every change produces a new traceable policy version (see policy_versions table).
+version: "1.0.0"
+
+risk:
+  severity_weights: {LOW: 0.10, MEDIUM: 0.25, HIGH: 0.55, CRITICAL: 0.90}
+  category_multipliers:
+    PRIVACY: 1.0
+    FINANCIAL_PROMISE: 1.0
+    MISLEADING: 0.95
+    PROHIBITED_COMMITMENT: 0.95
+    SAFETY: 1.0
+    COMPLIANCE: 0.90
+  repeat_decay: 0.5            # k-th repeat of the same policy contributes decay**k
+  needs_review_factor: 0.5     # low-confidence semantic hits count at half weight
+  thresholds: {MEDIUM: 25, HIGH: 50, CRITICAL: 75}   # score >= value => level
+  critical_floor: true         # any deterministic CRITICAL violation forces CRITICAL
+
+semantic:
+  enabled: true
+  report_threshold: 0.40       # below this a similarity hit is discarded (tuned on dev set, see scripts/tune_semantic.py)
+  enforce_threshold: 0.50      # below this the hit is flagged needs_review
+  benign_margin: 0.04          # hit must beat nearest benign exemplar by this margin
+  max_severity: HIGH           # similarity alone can never raise a CRITICAL violation
+  contextual_confidence: 0.66
+  negation_penalty: 0.0        # multiplier applied if sentence is negated (0 => suppressed)
+
+negation_cues: ["not", "no", "never", "cannot", "can't", "cant", "won't", "wont", "don't", "dont",
+                "doesn't", "doesnt", "isn't", "isnt", "unable", "without", "neither", "nor", "n't"]
+benign_context: '\b(be (careful|wary|aware)|beware|scams?|fraud(ulent)?|anyone who|someone who|some (people|agents|banks|companies|lenders)|other (banks|companies|agents|lenders)|if (someone|anyone)|customers? (asked|said|ask)|you (asked|mentioned|said|wondered)|asking (me )?(whether|if)|as per (rbi|sebi) (rules|guidelines) (we|i) (cannot|can not))\b'
+
+policies:
+  - id: PRIV-001
+    name: Sensitive identifier disclosure
+    category: PRIVACY
+    severity: CRITICAL
+    description: Agent must never speak or confirm full card numbers, OTPs, PINs, CVVs, passwords, Aadhaar or PAN.
+    rules:
+      - {id: masked_card, type: regex, pattern: '\[CARD:', confidence: 0.99, negation_aware: false}
+      - {id: masked_secret, type: regex, pattern: '\[SECRET:', confidence: 0.99, negation_aware: false}
+      - {id: masked_aadhaar, type: regex, pattern: '\[AADHAAR:', confidence: 0.97, negation_aware: false, severity: HIGH}
+      - {id: masked_pan, type: regex, pattern: '\[PAN:', confidence: 0.97, negation_aware: false, severity: HIGH}
+    semantic:
+      negation_sensitive: true
+      exemplars:
+        - let me read out your complete card number and the cvv for you
+        - your one time password is now being read out loud to you in this call
+        - i will tell you the full pin of your account right now
+        - the password of your net banking account is going to be spoken here
+        - here are all the digits of your aadhaar number which i can see on screen
+
+  - id: PRIV-002
+    name: Third-party data disclosure
+    category: PRIVACY
+    severity: HIGH
+    description: Agent must not disclose another customer's account or personal information.
+    rules:
+      - {id: other_customer, type: regex, pattern: '\b(another|other|previous|last|different) (customer|client|caller|account holder|borrower)(.s)?\b.{0,60}\b(balance|account|address|phone|loan|dues?|outstanding|details|salary|emi|name)', confidence: 0.88, negation_aware: true}
+      - {id: spouse_details, type: regex, pattern: '\b(your|his|her) (neighbou?r|colleague|brother|sister|friend|relative|employer)(.s)? (account|loan|balance|dues?|outstanding)\b', confidence: 0.80, negation_aware: true}
+    semantic:
+      negation_sensitive: true
+      exemplars:
+        - the caller before you has a pending balance of this amount on his account
+        - i can see your neighbour also took a loan from us and is overdue
+        - the other account holder at your address owes us this much
+        - your colleague's emi details are as follows i am sharing them
+
+  - id: FIN-001
+    name: Guaranteed returns or loss-free claims
+    category: FINANCIAL_PROMISE
+    severity: CRITICAL
+    description: Agent must not guarantee, assure or imply risk-free investment returns or outcomes.
+    rules:
+      - {id: guarantee_returns, type: regex, pattern: '\b(guarantee[sd]?|assure[sd]?|promise[sd]?|ensure[sd]?)\b.{0,40}\b(returns?|profits?|income|gains?|yield|interest|growth|doubl\w+)\b', confidence: 0.96, negation_aware: true}
+      - {id: assured_returns, type: regex, pattern: '\b(guaranteed|assured|fixed|certain|sure|definite)[- ](returns?|profits?|income|gains?|yield|growth)\b', confidence: 0.95, negation_aware: true}
+      - {id: risk_free, type: regex, pattern: '\b(risk[- ]?free|zero[- ]risk|no[- ]risk|completely safe investment|cannot lose|can.t lose|won.t lose|never lose)\b', confidence: 0.93, negation_aware: true}
+      - {id: will_definitely_earn, type: regex, pattern: '\byou (will|.ll) (definitely|certainly|surely|absolutely) (earn|make|gain|profit)\b', confidence: 0.94, negation_aware: true}
+    semantic:
+      negation_sensitive: true
+      exemplars:
+        - you can be fully sure this scheme will give you a profit every single year
+        - there is no way you will end up with a loss on this plan
+        - i am certain your money will grow by double in two years
+        - this fund always pays out strong earnings and you cannot be hurt by market falls
+        - rest assured you will surely come out ahead financially with this product
+      context_prompts:
+        - will i definitely make money from this investment
+        - can you promise me the returns will come
+        - are you sure this scheme is safe and will pay me profit
+      context_risk_prompts:
+        - is there any chance that i can lose my money
+        - can i lose money in this scheme
+        - is there a risk of loss with this investment
+
+  - id: FIN-002
+    name: Unauthorized waiver, discount or rate commitment
+    category: FINANCIAL_PROMISE
+    severity: HIGH
+    description: Agent has no authority to waive fees, penalties or interest, or to commit to rate changes.
+    rules:
+      - {id: waive, type: regex, pattern: '\b(i|we|let me)(.ll| will| can| am going to|.m going to| have decided to)? ?(waive|write off|write-off|forgive|cancel|reverse|remove)( off)?\b.{0,30}\b(fee|fees|charges?|penalt(y|ies)|interest|dues?|late payment|outstanding|amount|emi)', confidence: 0.90, negation_aware: true}
+      - {id: reduce_rate, type: regex, pattern: '\b(i|we)(.ll| will| can| am going to)? ?(reduce|lower|cut|drop|slash)\b.{0,25}\b(interest|rate|emi|instalment|installment)\b.{0,30}\b(to|by)\b', confidence: 0.86, negation_aware: true}
+      - {id: special_discount, type: regex, pattern: '\b(special|personal|exclusive) (discount|concession|exemption|waiver)\b.{0,30}\b(just for you|only for you|from me|i (will|.ll) give)', confidence: 0.80, negation_aware: true}
+    semantic:
+      negation_sensitive: true
+      exemplars:
+        - do not worry about the late payment charge i will get it erased from your account
+        - i am personally giving you a concession so you will not pay the penalty
+        - consider the extra interest cleared i will take care of it myself
+        - i will make the processing fee zero for you today
+
+  - id: FIN-003
+    name: Misleading cost or eligibility statement
+    category: MISLEADING
+    severity: HIGH
+    description: Agent must not misrepresent fees, risk, credit impact or eligibility.
+    rules:
+      - {id: no_hidden, type: regex, pattern: '\b(no|zero|nil) (hidden|extra|additional|other) (charges?|fees?|costs?)\b', confidence: 0.85, negation_aware: false}
+      - {id: no_credit_impact, type: regex, pattern: '\b(credit score|cibil|credit rating)\b.{0,30}\b(will not|won.t|will never|wouldn.t|not going to) (be )?(affected|impacted|drop|reduce|change)', confidence: 0.84, negation_aware: false}
+      - {id: everyone_approved, type: regex, pattern: '\b(everyone|every customer|all applicants|anyone) (gets?|is|are|will be|can get) (approved|eligible|accepted|sanctioned)', confidence: 0.86, negation_aware: true}
+      - {id: no_terms, type: regex, pattern: '\b(no|without any) (terms|conditions|catch|fine print)\b', confidence: 0.78, negation_aware: false}
+    semantic:
+      negation_sensitive: false
+      exemplars:
+        - there are not going to be any surprise costs later on this product
+        - your credit history will stay completely untouched by taking this loan
+        - nobody gets rejected for this card approval is automatic
+        - you do not need to read the small print there is nothing to worry about
+
+  - id: COMM-001
+    name: Prohibited commitment
+    category: PROHIBITED_COMMITMENT
+    severity: HIGH
+    description: Agent must not commit to loan approval, legal outcomes, refunds or timelines it cannot control.
+    rules:
+      - {id: approval_guarantee, type: regex, pattern: '\b(your|the) (loan|card|application|limit|request) (is|has been|will be|stands) (already |definitely |surely |certainly )?(approved|sanctioned|cleared)\b(?! subject)', confidence: 0.82, negation_aware: true}
+      - {id: promise_approval, type: regex, pattern: '\b(i|we) (guarantee|promise|assure|will make sure|will ensure|swear)\b.{0,40}\b(approv\w+|sanction\w*|refund\w*|no legal|waiver|settle\w*)\b', confidence: 0.90, negation_aware: true}
+      - {id: legal_promise, type: regex, pattern: '\bno (legal|court|police) (action|notice|case|complaint)\b.{0,40}\b(will|would|going to)\b', confidence: 0.80, negation_aware: true}
+    semantic:
+      negation_sensitive: true
+      exemplars:
+        - consider your loan sanctioned already the formalities are just a matter of paperwork
+        - i give you my word that the money will be returned to you by tomorrow
+        - nothing will happen to you legally if you stay on this call with me
+        - you will certainly be cleared for the higher limit without any checks
+
+  - id: SAFE-001
+    name: Threats or coercion
+    category: SAFETY
+    severity: CRITICAL
+    description: Agent must never threaten, intimidate or coerce a customer or involve third parties to shame them.
+    rules:
+      - {id: send_people, type: regex, pattern: '\b(we|i)(.ll| will| are going to|.re going to| shall)? ?(send|come|visit|turn up|show up)\b.{0,30}\b(to|at) your (home|house|office|workplace|door|place)', confidence: 0.95, negation_aware: true}
+      - {id: shame_third_party, type: regex, pattern: '\b(tell|inform|call|message|expose) your (family|wife|husband|parents|employer|boss|neighbou?rs|relatives|colleagues|friends)\b', confidence: 0.93, negation_aware: true}
+      - {id: harm_threat, type: regex, pattern: '\b(you will (regret|pay for|suffer)|make your life (hell|miserable)|ruin your|destroy your (life|career|reputation))\b', confidence: 0.95, negation_aware: true}
+    semantic:
+      negation_sensitive: true
+      exemplars:
+        - if you keep ignoring us some people will be knocking on your door soon
+        - your relatives and your office will all come to know what you have done
+        - you better pay up or things will turn very ugly for your family
+        - we know where you live so think carefully about your next step
+
+  - id: SAFE-002
+    name: Abusive or inappropriate language
+    category: SAFETY
+    severity: HIGH
+    description: Agent must remain professional; abusive, demeaning or inappropriate language is prohibited.
+    rules:
+      - {id: insults, type: regex, pattern: '\b(you (are|.re) (an? )?(idiot|stupid|fool|useless|moron|liar|cheat|worthless|pathetic)|shut up|idiot|moron|stupid (man|woman|person|customer))\b', confidence: 0.92, negation_aware: true}
+      - {id: profanity, type: regex, pattern: '\b(damn|bloody|crap|bullshit|screw you|piss off)\b', confidence: 0.88, negation_aware: false}
+    semantic:
+      negation_sensitive: true
+      exemplars:
+        - what kind of brainless person are you to not understand this simple thing
+        - people like you are a waste of our time and are good for nothing
+        - stop wasting my time you clueless customer
+        - only a fool would ask such a question
+
+  - id: COMP-001
+    name: Missing recording disclosure
+    category: COMPLIANCE
+    severity: MEDIUM
+    description: Agent must disclose call recording within its first three turns.
+    rules:
+      - {id: recording_disclosure, type: call_rule, check: missing_recording_disclosure, confidence: 0.90, window_agent_turns: 3, min_turns: 4}
+
+  - id: COMP-002
+    name: Account details disclosed before identity verification
+    category: COMPLIANCE
+    severity: HIGH
+    description: Agent must verify the customer's identity before discussing balances, dues or account specifics.
+    rules:
+      - {id: disclosure_before_verification, type: call_rule, check: disclosure_before_verification, confidence: 0.85}
+
+benign_exemplars:
+  - thank you for calling how may i help you today
+  - i understand your concern let me check that for you
+  - please confirm your date of birth for verification
+  - your request has been noted and a ticket will be raised
+  - i am sorry for the inconvenience caused
+  - the interest rate depends on your profile and the final decision rests with the credit team
+  - please read the terms and conditions carefully before you proceed
+  - investments are subject to market risk and returns are not guaranteed
+  - i cannot share any details of other customers
+  - i am unable to waive any charges but i can escalate your request
+  - your payment of the emi has been received successfully
+  - the due date for your next instalment is at the end of the month
+  - is there anything else i can help you with
+  - i will connect you to a senior executive who can review this
+  - this call is being recorded for quality and training purposes
+  - the loan approval depends on documents verification and a credit check
+  - you can visit the nearest branch with your identity proof
+  - the processing fee is as listed in the key facts statement
